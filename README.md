@@ -111,6 +111,14 @@ elicitation = (
 
 Sem callback, o servidor responderia `-32021`. Por isso o agente registra `elicitation_nunca_respondida` (`agente/agente.py`, linha 163), com `elicitation_capabilities` só em form mode. Ela é uma guarda: se for chamada, levanta erro em vez de responder. Ela nunca é chamada, porque o agente não usa o laço automático do `Client.call_tool`: usa `session.call_tool(..., allow_input_required=True)` e devolve a pergunta ao cliente A2A. Assim a Task sempre pausa.
 
+## Limitações conhecidas
+
+Pontos que ficaram fora do escopo ou fora do que foi testado, registrados para não parecerem descuido:
+
+- **Plataformas testadas.** Tudo foi executado e validado só no Windows (PowerShell), com Python 3.14.6. Linux e macOS não foram testados; os comandos do "Como rodar" para essas plataformas seguem o mesmo fluxo, mas não foram executados.
+- **Header `MCP-Protocol-Version` divergente.** Um header `Mcp-Method` ou `Mcp-Name` que não bate com o corpo devolve `-32020` + HTTP 400, como pede o enunciado. Já um `MCP-Protocol-Version` diferente do `_meta` devolve `-32600`, comportamento do próprio SDK (`mcp==2.4.0`), que não foi alterado. O enunciado não exige um código específico para esse caso e o validador não o cobre.
+- **Tasks do agente só em memória.** `TASKS` e `PAUSAS` (`agente/agente.py`) vivem no processo do agente: reiniciar o agente perde o estado das Tasks, e uma Task pausada deixa de poder ser retomada. O enunciado permite persistência em memória. O servidor MCP, ao contrário, retoma depois de reiniciar, porque o que o retry precisa viaja no `requestState`.
+
 ## Saída do validador
 
 Última execução, com os dois processos recém-iniciados:
