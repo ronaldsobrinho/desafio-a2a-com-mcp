@@ -1,0 +1,18 @@
+[project]
+name = "desafio-a2a-com-mcp"
+version = "1.0.0"
+description = "A Ponte: servidor MCP de salas e agente A2A que o consome por dentro."
+requires-python = ">=3.11"
+dependencies = [
+    "mcp==2.4.0",
+    "mcp-types==2.4.0",
+    "starlette==1.11.2",
+    "uvicorn==0.58.0",
+]
+
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = []
